@@ -1,1 +1,189 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Implementations - MAMBA</title><meta http-equiv="refresh" content="0; url=software.html#implementations"></head></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Implementations - MAMBA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>MAMBA</h1>
+        <p class="subtitle">Modern Asymmetric Mechanisms via Bandwidth-efficient Lattice Quantization</p>
+    </header>
+
+    <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="schemes.html">Schemes</a>
+        <a href="performance.html">Performance</a>
+        <a href="resources.html">Resources</a>
+        <a href="implementations.html" aria-current="page">Implementations</a>
+        <a href="team.html">Team</a>
+    </nav>
+
+    <main>
+        <section aria-labelledby="repos">
+            <h2 id="repos">Repositories</h2>
+            <p>Each scheme has one GitHub repository containing its reference C, AVX2, and hardware implementations.</p>
+            <div class="table-scroll" role="region" aria-labelledby="repos" tabindex="0">
+                <table class="implementations">
+                    <thead>
+                        <tr><th scope="col">Scheme</th><th scope="col">GitHub</th><th scope="col">Contents</th></tr>
+                    </thead>
+                    <tbody>
+                    <tr id="frost-repo"><th scope="row"><a href="schemes.html#frost">Frost</a></th><td><span class="tbd">TBD</span></td><td>Reference C · AVX2 · Hardware</td></tr>
+                    <tr id="viper-repo"><th scope="row"><a href="schemes.html#viper">Viper</a></th><td><span class="tbd">TBD</span></td><td>Reference C · AVX2 · Hardware</td></tr>
+                    <tr id="viper-plus-repo"><th scope="row"><a href="schemes.html#viper-plus">Viper+</a></th><td><span class="tbd">TBD</span></td><td>Reference C · AVX2 · Hardware</td></tr>
+                    <tr id="copa-repo"><th scope="row"><a href="schemes.html#copa">Copa</a></th><td><span class="tbd">TBD</span></td><td>Reference C · AVX2 · Hardware</td></tr>
+                    <tr id="copa-plus-repo"><th scope="row"><a href="schemes.html#copa-plus">Copa+</a></th><td><span class="tbd">TBD</span></td><td>Reference C · AVX2 · Hardware</td></tr>
+                    <tr id="phantom-repo"><th scope="row"><a href="schemes.html#phantom">Phantom</a></th><td><span class="tbd">TBD</span></td><td>Reference C · AVX2 · Hardware</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section aria-labelledby="software">
+            <h2 id="software">Software Benchmarks</h2>
+            <p>Click a scheme to expand its results.</p>
+            <div class="accordion">
+                <details id="frost-software">
+                    <summary>Frost</summary>
+                        <div class="table-scroll" tabindex="0" role="region" aria-label="frost software benchmarks">
+                            <table class="benchmarks">
+                                <thead>
+                                    <tr><th scope="col" rowspan="2">Parameter set</th><th scope="colgroup" colspan="3">Reference C (kCycles)</th><th scope="colgroup" colspan="3">AVX2 (kCycles)</th></tr>
+                                    <tr><th scope="col">KeyGen</th><th scope="col">Encaps</th><th scope="col">Decaps</th><th scope="col">KeyGen</th><th scope="col">Encaps</th><th scope="col">Decaps</th></tr>
+                                </thead>
+                                <tbody>
+                                <tr><th scope="row">Frost-128</th><td>571</td><td>764</td><td>863</td><td>483</td><td>690</td><td>807</td></tr>
+                                <tr><th scope="row">Frost-192</th><td>1,634</td><td>1,904</td><td>2,076</td><td>1,267</td><td>1,704</td><td>1,917</td></tr>
+                                <tr><th scope="row">Frost-256</th><td>2,796</td><td>3,157</td><td>3,452</td><td>2,145</td><td>2,832</td><td>3,106</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="note">Platform: Intel Core i7-10700K @ 3.80 GHz, GCC 9.4, -O3 -march=native, Hyper-Threading and Turbo Boost off; medians of 1000 runs; AES-128 matrix expansion.</p>
+                </details>
+                <details id="viper-software">
+                    <summary>Viper</summary>
+                        <div class="table-scroll" tabindex="0" role="region" aria-label="viper software benchmarks">
+                            <table class="benchmarks">
+                                <thead>
+                                    <tr><th scope="col" rowspan="2">Parameter set</th><th scope="colgroup" colspan="3">Reference C (kCycles)</th><th scope="colgroup" colspan="3">AVX2 (kCycles)</th></tr>
+                                    <tr><th scope="col">KeyGen</th><th scope="col">Encaps</th><th scope="col">Decaps</th><th scope="col">KeyGen</th><th scope="col">Encaps</th><th scope="col">Decaps</th></tr>
+                                </thead>
+                                <tbody>
+                                <tr><th scope="row">Viper-128</th><td>150</td><td>199</td><td>391</td><td>40</td><td>50</td><td>97</td></tr>
+                                <tr><th scope="row">Viper-192</th><td>236</td><td>257</td><td>458</td><td>58</td><td>63</td><td>110</td></tr>
+                                <tr><th scope="row">Viper-256</th><td>218</td><td>413</td><td>628</td><td>63</td><td>91</td><td>140</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="note">Platform: Intel Core i7-10700K @ 3.80 GHz, GCC 11.4, -O3 -march=native; medians of 1000 runs.</p>
+                </details>
+                <details id="viper-plus-software">
+                    <summary>Viper+</summary>
+                        <div class="table-scroll" tabindex="0" role="region" aria-label="viper-plus software benchmarks">
+                            <table class="benchmarks">
+                                <thead>
+                                    <tr><th scope="col" rowspan="2">Parameter set</th><th scope="colgroup" colspan="3">Reference C (kCycles)</th><th scope="colgroup" colspan="3">AVX2 (kCycles)</th></tr>
+                                    <tr><th scope="col">KeyGen</th><th scope="col">Encaps</th><th scope="col">Decaps</th><th scope="col">KeyGen</th><th scope="col">Encaps</th><th scope="col">Decaps</th></tr>
+                                </thead>
+                                <tbody>
+                                <tr><th scope="row">Viper+-128</th><td>120</td><td>179</td><td>217</td><td>76</td><td>91</td><td>116</td></tr>
+                                <tr><th scope="row">Viper+-192</th><td>191</td><td>272</td><td>322</td><td>126</td><td>150</td><td>186</td></tr>
+                                <tr><th scope="row">Viper+-256</th><td>298</td><td>369</td><td>431</td><td>171</td><td>199</td><td>242</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="note">Platform: Intel Core i7-10700K, measured with the Viper benchmark harness; medians.</p>
+                </details>
+                <details id="copa-software">
+                    <summary>Copa</summary>
+                        <div class="table-scroll" tabindex="0" role="region" aria-label="copa software benchmarks">
+                            <table class="benchmarks">
+                                <thead>
+                                    <tr><th scope="col" rowspan="2">Parameter set</th><th scope="colgroup" colspan="3">Reference C (kCycles)</th><th scope="colgroup" colspan="3">AVX2 (kCycles)</th></tr>
+                                    <tr><th scope="col">KeyGen</th><th scope="col">Sign</th><th scope="col">Verify</th><th scope="col">KeyGen</th><th scope="col">Sign</th><th scope="col">Verify</th></tr>
+                                </thead>
+                                <tbody>
+                                <tr><th scope="row">Copa-2</th><td>728</td><td>1,203</td><td>280</td><td>484</td><td>704</td><td>125</td></tr>
+                                <tr><th scope="row">Copa-3</th><td>1,002</td><td>1,602</td><td>343</td><td>626</td><td>886</td><td>150</td></tr>
+                                <tr><th scope="row">Copa-5</th><td>1,472</td><td>2,190</td><td>571</td><td>868</td><td>1,352</td><td>231</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="note">Platform: Intel Core i7-10700K @ 3.80 GHz, GCC 11.4, -O3 -march=native; medians of 10001 runs from encoded keys.</p>
+                </details>
+                <details id="copa-plus-software">
+                    <summary>Copa+</summary>
+                        <div class="table-scroll" tabindex="0" role="region" aria-label="copa-plus software benchmarks">
+                            <table class="benchmarks">
+                                <thead>
+                                    <tr><th scope="col" rowspan="2">Parameter set</th><th scope="colgroup" colspan="3">Reference C (kCycles)</th><th scope="colgroup" colspan="3">AVX2 (kCycles)</th></tr>
+                                    <tr><th scope="col">KeyGen</th><th scope="col">Sign</th><th scope="col">Verify</th><th scope="col">KeyGen</th><th scope="col">Sign</th><th scope="col">Verify</th></tr>
+                                </thead>
+                                <tbody>
+                                <tr><th scope="row">Copa+-2</th><td>1,122</td><td>858</td><td>209</td><td>513</td><td>427</td><td>99</td></tr>
+                                <tr><th scope="row">Copa+-3</th><td>1,631</td><td>1,389</td><td>312</td><td>709</td><td>637</td><td>122</td></tr>
+                                <tr><th scope="row">Copa+-5</th><td>2,615</td><td>2,248</td><td>504</td><td>930</td><td>816</td><td>181</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="note">Platform: Intel Core i7-10700K, GCC 11.4, -O3 -march=native; medians of 10001 runs from encoded keys.</p>
+                </details>
+                <details id="phantom-software">
+                    <summary>Phantom</summary>
+                        <div class="table-scroll" tabindex="0" role="region" aria-label="phantom software benchmarks">
+                            <table class="benchmarks narrow">
+                                <thead>
+                                    <tr><th scope="col">Operation (Level 1)</th><th scope="col">Reference C (kCycles)</th><th scope="col">AVX2 (kCycles)</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><th scope="row">Full handshake, both peers</th><td>2,083</td><td>604</td></tr>
+                                    <tr><th scope="row">KeyGen / RKeyGen</th><td>117 / 103</td><td>28 / 23</td></tr>
+                                    <tr><th scope="row">REncaps</th><td>328</td><td>66</td></tr>
+                                    <tr><th scope="row">RDecaps</th><td>761</td><td>185</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="note">Platform: AMD Ryzen 7 9700X, GCC 12.3, -O3 -march=native, one pinned core; medians of 1000 runs. Reinforced-KEM rows use the hybrid configuration RKEM[E8, BW128].</p>
+                </details>
+            </div>
+        </section>
+
+        <section aria-labelledby="hardware">
+            <h2 id="hardware">Hardware Benchmarks</h2>
+            <p>Click a scheme to expand its results.</p>
+            <div class="accordion">
+                <details id="frost-hardware">
+                    <summary>Frost</summary>
+                    <p>Hardware results (e.g. ARM Cortex-M4, FPGA): <span class="tbd">TBD</span></p>
+                </details>
+                <details id="viper-hardware">
+                    <summary>Viper</summary>
+                    <p>Hardware results (e.g. ARM Cortex-M4, FPGA): <span class="tbd">TBD</span></p>
+                </details>
+                <details id="viper-plus-hardware">
+                    <summary>Viper+</summary>
+                    <p>Hardware results (e.g. ARM Cortex-M4, FPGA): <span class="tbd">TBD</span></p>
+                </details>
+                <details id="copa-hardware">
+                    <summary>Copa</summary>
+                    <p>Hardware results (e.g. ARM Cortex-M4, FPGA): <span class="tbd">TBD</span></p>
+                </details>
+                <details id="copa-plus-hardware">
+                    <summary>Copa+</summary>
+                    <p>Hardware results (e.g. ARM Cortex-M4, FPGA): <span class="tbd">TBD</span></p>
+                </details>
+                <details id="phantom-hardware">
+                    <summary>Phantom</summary>
+                    <p>Hardware results (e.g. ARM Cortex-M4, FPGA): <span class="tbd">TBD</span></p>
+                </details>
+            </div>
+        </section>
+    </main>
+
+    <footer>© 2026 MAMBA Team.</footer>
+</body>
+</html>

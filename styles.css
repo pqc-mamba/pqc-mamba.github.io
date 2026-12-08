@@ -116,6 +116,18 @@ pre { padding: 16px; background: #f1f5f9; overflow-x: auto; }
 .copy-status { margin-left: 8px; }
 footer { text-align: center; padding: 30px; background: var(--ink); color: #cbd5e1; font-size: .9rem; }
 
+.benchmarks.narrow { min-width: 420px; }
+.benchmarks td { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.benchmarks td[colspan] { text-align: center; color: #64748b; }
+.note { font-size: .9rem; color: #64748b; }
+.accordion details { border: 1px solid var(--border); border-radius: 8px; margin-bottom: 12px; background: white; }
+.accordion summary { cursor: pointer; padding: 12px 16px; font-weight: 600; color: var(--ink); list-style: none; display: flex; justify-content: space-between; align-items: center; }
+.accordion summary::-webkit-details-marker { display: none; }
+.accordion summary::after { content: "+"; font-size: 1.3rem; color: var(--link); }
+.accordion details[open] summary::after { content: "\2212"; }
+.accordion details[open] summary { border-bottom: 1px solid var(--border); }
+.accordion details > :not(summary) { margin: 12px 16px; }
+
 @media (max-width: 640px) {
     main { margin: 24px auto; padding: 0 12px; }
     nav a { padding: 9px 10px; font-size: .8rem; letter-spacing: 0; }
