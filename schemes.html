@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Schemes - MAMBA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>MAMBA</h1>
+        <p class="subtitle">Modern Asymmetric Mechanisms via Bandwidth-efficient Lattice Quantization</p>
+    </header>
+
+    <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="schemes.html" aria-current="page">Schemes</a>
+        <a href="performance.html">Performance</a>
+        <a href="resources.html">Resources</a>
+        <a href="implementations.html">Implementations</a>
+        <a href="team.html">Team</a>
+    </nav>
+
+    <main>
+        <section aria-labelledby="scheme-matrix">
+            <h2 id="scheme-matrix">Scheme Matrix</h2>
+            <div class="table-scroll" role="region" aria-labelledby="scheme-matrix" tabindex="0">
+                <table class="matrix" aria-labelledby="scheme-matrix">
+                    <thead>
+                        <tr><th scope="col">Primitive</th><th scope="col">Unstructured LWQ</th><th scope="col">Module-LWQ (MLWQ)</th><th scope="col">NTRU-LWQ (NTWQ)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">KEM</th><td><a href="#frost">Frost</a></td><td><a href="#viper">Viper</a></td><td><a href="#viper-plus">Viper+</a></td></tr>
+                        <tr><th scope="row">Signature</th><td>—</td><td><a href="#copa">Copa</a></td><td><a href="#copa-plus">Copa+</a></td></tr>
+                        <tr><th scope="row">AKE</th><td>—</td><td><a href="#phantom">Phantom</a></td><td>—</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section aria-labelledby="kem">
+            <h2 id="kem">Key Encapsulation (KEM)</h2>
+            <article class="scheme card" id="frost">
+                <h3>Frost</h3>
+                <p class="positioning">Conservative unstructured-lattice KEM</p>
+                <dl>
+                    <dt>Primitive</dt><dd>KEM</dd>
+                    <dt>Lattice structure</dt><dd>Unstructured</dd>
+                    <dt>Underlying problem</dt><dd>LWQ</dd>
+                    <dt>Security level</dt><dd>NIST Levels 1 / 3 / 5 (Frost-128 / 192 / 256)</dd>
+                    <dt>pk (B)</dt><dd>5792 / 10680 / 17192</dd>
+                    <dt>ct (B)</dt><dd>5856 / 10736 / 17256</dd>
+                    <dt>Status</dt><dd><span class="tbd">TBD</span></dd>
+                </dl>
+                <p>Paper <span class="tbd">TBD</span> · Spec <span class="tbd">TBD</span> · <a href="implementations.html#frost-repo">Code</a></p>
+            </article>
+
+            <article class="scheme card" id="viper">
+                <h3>Viper</h3>
+                <p class="positioning">Module-lattice KEM</p>
+                <dl>
+                    <dt>Primitive</dt><dd>KEM</dd>
+                    <dt>Lattice structure</dt><dd>Module</dd>
+                    <dt>Underlying problem</dt><dd>MLWQ</dd>
+                    <dt>Security level</dt><dd>NIST Levels 1 / 3 / 5 (Viper-128 / 192 / 256)</dd>
+                    <dt>pk (B)</dt><dd>496 / 776 / 1056</dd>
+                    <dt>ct (B)</dt><dd>624 / 896 / 1192</dd>
+                    <dt>Status</dt><dd><span class="tbd">TBD</span></dd>
+                </dl>
+                <p>Paper <span class="tbd">TBD</span> · Spec <span class="tbd">TBD</span> · <a href="implementations.html#viper-repo">Code</a></p>
+                <!-- TODO: 作者确认 -->
+                <details>
+                    <summary>Legacy technical description (pending author confirmation)</summary>
+                    <p>LWQ is an IND-CCA2 secure Key Encapsulation Mechanism (KEM) designed for the post-quantum era. Its security relies on the hardness of advanced lattice problems, remaining secure even against large-scale quantum computers. LWQ aims to provide an optimal balance between security, performance, and key sizes.</p>
+
+                    <h3>Design</h3>
+                    <p>The primary design goals of LWQ are <strong>simplicity, efficiency, and flexibility</strong>. It is designed with both software and hardware implementations in mind:</p>
+                    <ul>
+                        <li><strong>Optimized Error Distributions:</strong> Avoids complex sampling algorithms, making implementations easier to secure against side-channel attacks.</li>
+                        <li><strong>Power-of-two Moduli:</strong> Removes the need for expensive modular reductions, replacing them with fast bitwise operations. This significantly simplifies hardware design.</li>
+                    </ul>
+
+                    <h3>Security</h3>
+                    <p>LWQ provides robust post-quantum security levels. We provide multiple parameter sets targeting different NIST security categories (equivalent to AES-128, AES-192, and AES-256).</p>
+                </details>
+            </article>
+
+            <article class="scheme card" id="viper-plus">
+                <h3>Viper+</h3>
+                <p class="positioning">NTRU-lattice KEM</p>
+                <dl>
+                    <dt>Primitive</dt><dd>KEM</dd>
+                    <dt>Lattice structure</dt><dd>NTRU</dd>
+                    <dt>Underlying problem</dt><dd>NTWQ</dd>
+                    <dt>Security level</dt><dd>NIST Levels 1 / 3 / 5 (Viper+-128 / 192 / 256)</dd>
+                    <dt>pk (B)</dt><dd>496 / 800 / 1056</dd>
+                    <dt>ct (B)</dt><dd>481 / 734 / 1028</dd>
+                    <dt>Status</dt><dd><span class="tbd">TBD</span></dd>
+                </dl>
+                <p>Paper <span class="tbd">TBD</span> · Spec <span class="tbd">TBD</span> · <a href="implementations.html#viper-plus-repo">Code</a></p>
+            </article>
+        </section>
+
+        <section aria-labelledby="signatures">
+            <h2 id="signatures">Digital Signatures</h2>
+            <article class="scheme card" id="copa">
+                <h3>Copa</h3>
+                <p class="positioning">Module-lattice digital signature</p>
+                <dl>
+                    <dt>Primitive</dt><dd>Signature</dd>
+                    <dt>Lattice structure</dt><dd>Module</dd>
+                    <dt>Underlying problem</dt><dd>MLWQ</dd>
+                    <dt>Security level</dt><dd>NIST Levels 2 / 3 / 5 (Copa-2 / 3 / 5)</dd>
+                    <dt>pk (B)</dt><dd>608 / 736 / 1064</dd>
+                    <dt>sig (B)</dt><dd>880 / 1150 / 1482</dd>
+                    <dt>Status</dt><dd><span class="tbd">TBD</span></dd>
+                </dl>
+                <p>Paper <span class="tbd">TBD</span> · Spec <span class="tbd">TBD</span> · <a href="implementations.html#copa-repo">Code</a></p>
+            </article>
+
+            <article class="scheme card" id="copa-plus">
+                <h3>Copa+</h3>
+                <p class="positioning">NTRU-lattice digital signature</p>
+                <dl>
+                    <dt>Primitive</dt><dd>Signature</dd>
+                    <dt>Lattice structure</dt><dd>NTRU</dd>
+                    <dt>Underlying problem</dt><dd>NTWQ</dd>
+                    <dt>Security level</dt><dd>NIST Levels 2 / 3 / 5 (Copa+-2 / 3 / 5)</dd>
+                    <dt>pk (B)</dt><dd>648 / 832 / 1160</dd>
+                    <dt>sig (B)</dt><dd>700 / 1075 / 1378</dd>
+                    <dt>Status</dt><dd><span class="tbd">TBD</span></dd>
+                </dl>
+                <p>Paper <span class="tbd">TBD</span> · Spec <span class="tbd">TBD</span> · <a href="implementations.html#copa-plus-repo">Code</a></p>
+            </article>
+        </section>
+
+        <section aria-labelledby="ake">
+            <h2 id="ake">Authenticated Key Exchange (AKE)</h2>
+            <article class="scheme card" id="phantom">
+                <h3>Phantom</h3>
+                <p class="positioning">Module-lattice authenticated key exchange</p>
+                <dl>
+                    <dt>Primitive</dt><dd>AKE</dd>
+                    <dt>Lattice structure</dt><dd>Module</dd>
+                    <dt>Underlying problem</dt><dd>MLWQ</dd>
+                    <dt>Security level</dt><dd>NIST Level 1</dd>
+                    <dt>exchange messages (B)</dt><dd>1056 / 784 / 32 (init / resp / confirm)</dd>
+                    <dt>Status</dt><dd><span class="tbd">TBD</span></dd>
+                </dl>
+                <p>Paper <span class="tbd">TBD</span> · Spec <span class="tbd">TBD</span> · <a href="implementations.html#phantom-repo">Code</a></p>
+            </article>
+        </section>
+    </main>
+
+    <footer>© 2026 MAMBA Team.</footer>
+</body>
+</html>

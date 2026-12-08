@@ -2,136 +2,78 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home - LWQ Protocol</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <style>
-        /* 全局及重置 */
-        body, html { margin: 0; padding: 0; font-family: 'Inter', sans-serif; color: #334155; background-color: #f8fafc; line-height: 1.7; scroll-behavior: smooth; }
-        h1, h2, h3, h4 { color: #0f172a; margin-top: 0; }
-
-        /* 高级感页头 (Hero Section) - 带有背景图 */
-        header {
-            /* 1. 引入您的背景图 */
-            background-image: url('images/banner-bg.jpg'); /* 确保仓库根目录有 images 文件夹，且包含此文件 */
-            
-            /* 2. 【核心修改】去除黑边，使图片填满整个区域 */
-            background-size: cover; 
-            background-position: center; /* 图片居中对齐 */
-            background-repeat: no-repeat;
-            
-            /* 3. 【核心修改】启用 Flexbox，实现内容垂直水平完美居中 */
-            display: flex;
-            flex-direction: column; /* h1 在 p 上面 */
-            justify-content: center; /* 垂直居中 */
-            align-items: center; /* 水平居中 */
-            
-            padding: 0; /* 移除 padding，由 Flexbox 控制居中 */
-            min-height: 400px; /* 设置一个合适的固定高度，让图片充分展示 */
-            position: relative;
-            overflow: hidden;
-            
-            /* 根据要求，没有任何蒙版 */
-        }
-        
-        /* 确保文字在背景图之上 */
-        header h1, header p {
-            position: relative;
-            z-index: 2;
-        }
-        
-        header h1 {
-            color: #38bdf8; /* 亮青色大标题 */
-            font-size: 3.5rem;
-            font-weight: 800;
-            letter-spacing: 2px;
-            margin: 10px 0; /* 调整间距 */
-            text-transform: uppercase;
-        }
-        header p {
-            font-size: 1.2rem;
-            font-weight: 300;
-            color: #e2e8f0; /* 副标题保持灰白色清晰 */
-            max-width: 600px;
-            margin: 10px 0; /* 调整间距 */
-        }
-
-        /* 导航栏 */
-        nav {
-            background-color: #0f172a;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-        nav a {
-            color: #f8fafc;
-            text-decoration: none;
-            padding: 15px 20px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            transition: background-color 0.3s, color 0.3s;
-        }
-        /* 导航高亮效果 */
-        nav a:hover, nav a.active {
-            background-color: #38bdf8;
-            color: #0f172a;
-        }
-
-        /* 核心内容容器 */
-        main { max-width: 1000px; margin: 40px auto; padding: 0 20px; }
-        section { background: white; border-radius: 12px; padding: 40px; margin-bottom: 40px; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05); }
-        section h2 { font-size: 2rem; border-bottom: 3px solid #38bdf8; padding-bottom: 10px; margin-bottom: 25px; display: inline-block; }
-        section h3 { font-size: 1.3rem; color: #475569; margin-top: 30px; margin-bottom: 15px; }
-        ul { padding-left: 20px; } li { margin-bottom: 10px; }
-        
-        footer { text-align: center; padding: 30px; background: #0f172a; color: #64748b; font-size: 0.9rem; }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Home - MAMBA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
-    <header>
-        <h1>LWQ</h1>
-        <p>A Lattice-Based Key Encapsulation Mechanism</p>
+    <header class="hero">
+        <h1>MAMBA</h1>
+        <p class="subtitle">Modern Asymmetric Mechanisms via Bandwidth-efficient Lattice Quantization</p>
+        <p class="slogan">Compact post-quantum cryptography, by design.</p>
+        <div class="actions">
+            <a class="button" href="schemes.html">Explore Schemes</a>
+            <a class="button secondary" href="resources.html">Read the Papers</a>
+        </div>
     </header>
 
-    <nav>
-        <a href="index.html" class="active">Home</a>
+    <nav aria-label="Main navigation">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="schemes.html">Schemes</a>
         <a href="performance.html">Performance</a>
         <a href="resources.html">Resources</a>
-        <a href="software.html">Software</a>
-        <a href="implementations.html">List of Implementations</a>
+        <a href="implementations.html">Implementations</a>
         <a href="team.html">Team</a>
     </nav>
 
     <main>
-        <section id="home">
-            <h2>Home</h2>
-            <h3>Overview</h3>
-            <p>LWQ is an IND-CCA2 secure Key Encapsulation Mechanism (KEM) designed for the post-quantum era. Its security relies on the hardness of advanced lattice problems, remaining secure even against large-scale quantum computers. LWQ aims to provide an optimal balance between security, performance, and key sizes.</p>
+        <section aria-labelledby="overview">
+            <h2 id="overview">Overview</h2>
+            <p>MAMBA is a post-quantum public-key cryptographic suite based on lattice quantization and the Learning With Quantization (LWQ) family of hard problems. It covers key encapsulation (KEM), digital signatures (Sign), and authenticated key exchange (AKE), with an emphasis on compact public keys, ciphertexts, and signatures.</p>
+            <div class="grid">
+                <article class="card">
+                    <h3>Compact</h3>
+                    <p>Bandwidth-efficient designs with compact keys, ciphertexts, and signatures.</p>
+                </article>
+                <article class="card">
+                    <h3>Lattice Quantization</h3>
+                    <p>Uses quantization in place of traditional noise addition.</p>
+                </article>
+                <article class="card">
+                    <h3>Complete Suite</h3>
+                    <p>KEM, signatures, and AKE across unstructured, module, and NTRU lattices.</p>
+                </article>
+            </div>
+        </section>
 
-            <h3>Design</h3>
-            <p>The primary design goals of LWQ are <strong>simplicity, efficiency, and flexibility</strong>. It is designed with both software and hardware implementations in mind:</p>
-            <ul>
-                <li><strong>Optimized Error Distributions:</strong> Avoids complex sampling algorithms, making implementations easier to secure against side-channel attacks.</li>
-                <li><strong>Power-of-two Moduli:</strong> Removes the need for expensive modular reductions, replacing them with fast bitwise operations. This significantly simplifies hardware design.</li>
-            </ul>
+        <section aria-labelledby="scheme-matrix">
+            <h2 id="scheme-matrix">Scheme Matrix</h2>
+            <div class="table-scroll" role="region" aria-labelledby="scheme-matrix" tabindex="0">
+                <table class="matrix" aria-labelledby="scheme-matrix">
+                    <thead>
+                        <tr><th scope="col">Primitive</th><th scope="col">Unstructured LWQ</th><th scope="col">Module-LWQ (MLWQ)</th><th scope="col">NTRU-LWQ (NTWQ)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">KEM</th><td><a href="schemes.html#frost">Frost</a></td><td><a href="schemes.html#viper">Viper</a></td><td><a href="schemes.html#viper-plus">Viper+</a></td></tr>
+                        <tr><th scope="row">Signature</th><td>—</td><td><a href="schemes.html#copa">Copa</a></td><td><a href="schemes.html#copa-plus">Copa+</a></td></tr>
+                        <tr><th scope="row">AKE</th><td>—</td><td><a href="schemes.html#phantom">Phantom</a></td><td>—</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
 
-            <h3>Security</h3>
-            <p>LWQ provides robust post-quantum security levels. We provide multiple parameter sets targeting different NIST security categories (equivalent to AES-128, AES-192, and AES-256).</p>
+        <section aria-labelledby="news">
+            <h2 id="news">News</h2>
+            <ul><li><time datetime="2026-12">2026-12</time> · Website launched.</li></ul>
+        </section>
 
-            <h3>Acknowledgements</h3>
-            <p>This work is supported by [Your Funding Agency / University Name]. We thank the community for their continuous feedback and cryptanalysis.</p>
+        <section aria-labelledby="acknowledgements">
+            <h2 id="acknowledgements">Acknowledgements</h2>
+            <p><span class="tbd">TBD</span></p>
         </section>
     </main>
 
-    <footer>
-        <p>&copy; 2026 LWQ Protocol Team. All rights reserved.</p>
-    </footer>
+    <footer>© 2026 MAMBA Team.</footer>
 </body>
 </html>

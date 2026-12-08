@@ -1,121 +1,117 @@
 <!DOCTYPE html>
 <html lang="en">
-<head> 
+<head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Performance - LWQ Protocol</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <style>
-        /* 全局及重置 */
-        body, html { margin: 0; padding: 0; font-family: 'Inter', sans-serif; color: #334155; background-color: #f8fafc; line-height: 1.7; scroll-behavior: smooth; }
-        h1, h2, h3, h4 { color: #0f172a; margin-top: 0; }
-
-        /* 高级感页头 (Hero Section) - 带有背景图 */
-        header {
-            /* 1. 引入您的背景图 */
-            background-image: url('images/banner-bg.jpg'); /* 确保仓库根目录有 images 文件夹，且包含此文件 */
-            
-            /* 2. 【核心修改】去除黑边，使图片填满整个区域 */
-            background-size: cover; 
-            background-position: center; /* 图片居中对齐 */
-            background-repeat: no-repeat;
-            
-            /* 3. 【核心修改】启用 Flexbox，实现内容垂直水平完美居中 */
-            display: flex;
-            flex-direction: column; /* h1 在 p 上面 */
-            justify-content: center; /* 垂直居中 */
-            align-items: center; /* 水平居中 */
-            
-            padding: 0; /* 移除 padding，由 Flexbox 控制居中 */
-            min-height: 400px; /* 设置一个合适的固定高度，让图片充分展示 */
-            position: relative;
-            overflow: hidden;
-            
-            /* 根据要求，没有任何蒙版 */
-        }
-        
-        /* 确保文字在背景图之上 */
-        header h1, header p {
-            position: relative;
-            z-index: 2;
-        }
-        
-        header h1 {
-            color: #38bdf8; /* 亮青色大标题 */
-            font-size: 3.5rem;
-            font-weight: 800;
-            letter-spacing: 2px;
-            margin: 10px 0; /* 调整间距 */
-            text-transform: uppercase;
-        }
-        header p {
-            font-size: 1.2rem;
-            font-weight: 300;
-            color: #e2e8f0; /* 副标题保持灰白色清晰 */
-            max-width: 600px;
-            margin: 10px 0; /* 调整间距 */
-        }
-
-        /* 导航栏 */
-        nav {
-            background-color: #0f172a;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-        nav a {
-            color: #f8fafc;
-            text-decoration: none;
-            padding: 15px 20px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            transition: background-color 0.3s, color 0.3s;
-        }
-        /* 导航高亮效果 */
-        nav a:hover, nav a.active {
-            background-color: #38bdf8;
-            color: #0f172a;
-        }
-
-        /* 其他内容容器 */
-        main { max-width: 1000px; margin: 40px auto; padding: 0 20px; }
-        section { background: white; border-radius: 12px; padding: 40px; margin-bottom: 40px; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05); }
-        section h2 { font-size: 2rem; border-bottom: 3px solid #38bdf8; padding-bottom: 10px; margin-bottom: 25px; display: inline-block; }
-        footer { text-align: center; padding: 30px; background: #0f172a; color: #64748b; font-size: 0.9rem; }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Performance - MAMBA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
     <header>
-        <h1>LWQ</h1>
-        <p>A Lattice-Based Key Encapsulation Mechanism</p>
+        <h1>MAMBA</h1>
+        <p class="subtitle">Modern Asymmetric Mechanisms via Bandwidth-efficient Lattice Quantization</p>
     </header>
 
-    <nav>
+    <nav aria-label="Main navigation">
         <a href="index.html">Home</a>
-        <a href="performance.html" class="active">Performance</a>
+        <a href="schemes.html">Schemes</a>
+        <a href="performance.html" aria-current="page">Performance</a>
         <a href="resources.html">Resources</a>
-        <a href="software.html">Software</a>
-        <a href="implementations.html">List of Implementations</a>
+        <a href="implementations.html">Implementations</a>
         <a href="team.html">Team</a>
     </nav>
 
     <main>
-        <section id="performance">
-            <h2>Performance</h2>
-            <p>LWQ exhibits state-of-the-art performance across various platforms...</p>
-            </section>
+        <section aria-labelledby="sizes">
+            <h2 id="sizes">Size Comparison</h2>
+            <p>Each MAMBA scheme is compared with the standard baseline of the same primitive at the same NIST security level. Sizes are in bytes; <em>Saving</em> is the reduction of pk + ct (or pk + sig) relative to the baseline.</p>
+            <div class="table-scroll" role="region" aria-labelledby="sizes" tabindex="0">
+                <table class="benchmarks">
+                    <thead>
+                        <tr><th scope="col" rowspan="2">Scheme</th><th scope="col" rowspan="2">Level</th><th scope="colgroup" colspan="4">MAMBA</th><th scope="colgroup" colspan="4">Baseline</th><th scope="col" rowspan="2">Saving</th></tr>
+                        <tr><th scope="col">Parameter set</th><th scope="col">pk</th><th scope="col">ct / sig</th><th scope="col">Total</th><th scope="col">Parameter set</th><th scope="col">pk</th><th scope="col">ct / sig</th><th scope="col">Total</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="rowgroup" rowspan="3"><a href="schemes.html#frost">Frost</a></th><td>1</td><td>Frost-128</td><td>5792</td><td>5856</td><td><strong>11648</strong></td><td>FrodoKEM-640</td><td>9616</td><td>9752</td><td>19368</td><td><strong>40%</strong></td></tr>
+                        <tr><td>3</td><td>Frost-192</td><td>10680</td><td>10736</td><td><strong>21416</strong></td><td>FrodoKEM-976</td><td>15632</td><td>15792</td><td>31424</td><td><strong>32%</strong></td></tr>
+                        <tr><td>5</td><td>Frost-256</td><td>17192</td><td>17256</td><td><strong>34448</strong></td><td>FrodoKEM-1344</td><td>21520</td><td>21632</td><td>43152</td><td><strong>20%</strong></td></tr>
+                        <tr><th scope="rowgroup" rowspan="3"><a href="schemes.html#viper">Viper</a></th><td>1</td><td>Viper-128</td><td>496</td><td>624</td><td><strong>1120</strong></td><td>ML-KEM-512</td><td>800</td><td>768</td><td>1568</td><td><strong>29%</strong></td></tr>
+                        <tr><td>3</td><td>Viper-192</td><td>776</td><td>896</td><td><strong>1672</strong></td><td>ML-KEM-768</td><td>1184</td><td>1088</td><td>2272</td><td><strong>26%</strong></td></tr>
+                        <tr><td>5</td><td>Viper-256</td><td>1056</td><td>1192</td><td><strong>2248</strong></td><td>ML-KEM-1024</td><td>1568</td><td>1568</td><td>3136</td><td><strong>28%</strong></td></tr>
+                        <tr><th scope="rowgroup" rowspan="3"><a href="schemes.html#viper-plus">Viper+</a></th><td>1</td><td>Viper+-128</td><td>496</td><td>481</td><td><strong>977</strong></td><td>ML-KEM-512</td><td>800</td><td>768</td><td>1568</td><td><strong>38%</strong></td></tr>
+                        <tr><td>3</td><td>Viper+-192</td><td>800</td><td>734</td><td><strong>1534</strong></td><td>ML-KEM-768</td><td>1184</td><td>1088</td><td>2272</td><td><strong>32%</strong></td></tr>
+                        <tr><td>5</td><td>Viper+-256</td><td>1056</td><td>1028</td><td><strong>2084</strong></td><td>ML-KEM-1024</td><td>1568</td><td>1568</td><td>3136</td><td><strong>34%</strong></td></tr>
+                        <tr><th scope="rowgroup" rowspan="3"><a href="schemes.html#copa">Copa</a></th><td>2</td><td>Copa-2</td><td>608</td><td>880</td><td><strong>1488</strong></td><td>ML-DSA-44</td><td>1312</td><td>2420</td><td>3732</td><td><strong>60%</strong></td></tr>
+                        <tr><td>3</td><td>Copa-3</td><td>736</td><td>1150</td><td><strong>1886</strong></td><td>ML-DSA-65</td><td>1952</td><td>3309</td><td>5261</td><td><strong>64%</strong></td></tr>
+                        <tr><td>5</td><td>Copa-5</td><td>1064</td><td>1482</td><td><strong>2546</strong></td><td>ML-DSA-87</td><td>2592</td><td>4627</td><td>7219</td><td><strong>65%</strong></td></tr>
+                        <tr><th scope="rowgroup" rowspan="3"><a href="schemes.html#copa-plus">Copa+</a></th><td>2</td><td>Copa+-2</td><td>648</td><td>700</td><td><strong>1348</strong></td><td>Falcon-512</td><td>897</td><td>666</td><td>1563</td><td><strong>14%</strong></td></tr>
+                        <tr><td>3</td><td>Copa+-3</td><td>832</td><td>1075</td><td><strong>1907</strong></td><td colspan="5">No Falcon parameter set at this level</td></tr>
+                        <tr><td>5</td><td>Copa+-5</td><td>1160</td><td>1378</td><td><strong>2538</strong></td><td>Falcon-1024</td><td>1793</td><td>1280</td><td>3073</td><td><strong>17%</strong></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Authenticated key exchange</h3>
+            <div class="table-scroll" role="region" aria-label="AKE message sizes" tabindex="0">
+                <table class="benchmarks narrow">
+                    <thead>
+                        <tr><th scope="col">AKE (Level 1)</th><th scope="col">Messages (B)</th><th scope="col">Total (B)</th><th scope="col">Fits one WireGuard packet</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row"><a href="schemes.html#phantom">Phantom</a></th><td>1056 / 784 / 32</td><td><strong>1872</strong></td><td>Yes</td></tr>
+                        <tr><th scope="row">ML-KEM based AKE</th><td>1568 / 1568 / 32</td><td>3168</td><td>No</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="note">Phantom saves 41% of the handshake bytes of the ML-KEM based AKE.</p>
+        </section>
+
+        <section aria-labelledby="speed">
+            <h2 id="speed">Speed Comparison</h2>
+            <p>Optimized (AVX2) implementations, in thousands of cycles (kCycles); lower is better. Reference-C numbers and full platform details are on the <a href="implementations.html#software">Implementations</a> page.</p>
+            <div class="table-scroll" role="region" aria-labelledby="speed" tabindex="0">
+                <table class="benchmarks">
+                    <thead>
+                        <tr><th scope="col" rowspan="2">Scheme</th><th scope="colgroup" colspan="4">MAMBA (AVX2 kCycles)</th><th scope="colgroup" colspan="4">Baseline (AVX2 kCycles)</th></tr>
+                        <tr><th scope="col">Parameter set</th><th scope="col">KeyGen</th><th scope="col">Encaps / Sign</th><th scope="col">Decaps / Verify</th><th scope="col">Parameter set</th><th scope="col">KeyGen</th><th scope="col">Encaps / Sign</th><th scope="col">Decaps / Verify</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="rowgroup" rowspan="3"><a href="schemes.html#frost">Frost</a></th><td>Frost-128</td><td>483</td><td>690</td><td>807</td><td>FrodoKEM-640</td><td>1,123</td><td>1,271</td><td>1,193</td></tr>
+                        <tr><td>Frost-192</td><td>1,267</td><td>1,704</td><td>1,917</td><td>FrodoKEM-976</td><td>2,290</td><td>2,396</td><td>2,255</td></tr>
+                        <tr><td>Frost-256</td><td>2,145</td><td>2,832</td><td>3,106</td><td>FrodoKEM-1344</td><td>4,603</td><td>4,551</td><td>3,909</td></tr>
+                        <tr><th scope="rowgroup" rowspan="3"><a href="schemes.html#viper">Viper</a></th><td>Viper-128</td><td>40</td><td>50</td><td>97</td><td>ML-KEM-512</td><td>15</td><td>17</td><td>23</td></tr>
+                        <tr><td>Viper-192</td><td>58</td><td>63</td><td>110</td><td>ML-KEM-768</td><td>26</td><td>28</td><td>36</td></tr>
+                        <tr><td>Viper-256</td><td>63</td><td>91</td><td>140</td><td>ML-KEM-1024</td><td>37</td><td>39</td><td>51</td></tr>
+                        <tr><th scope="rowgroup" rowspan="3"><a href="schemes.html#viper-plus">Viper+</a></th><td>Viper+-128</td><td>76</td><td>91</td><td>116</td><td>ML-KEM-512</td><td>15</td><td>17</td><td>23</td></tr>
+                        <tr><td>Viper+-192</td><td>126</td><td>150</td><td>186</td><td>ML-KEM-768</td><td>26</td><td>28</td><td>36</td></tr>
+                        <tr><td>Viper+-256</td><td>171</td><td>199</td><td>242</td><td>ML-KEM-1024</td><td>37</td><td>39</td><td>51</td></tr>
+                        <tr><th scope="rowgroup" rowspan="3"><a href="schemes.html#copa">Copa</a></th><td>Copa-2</td><td>484</td><td>704</td><td>125</td><td>ML-DSA-44</td><td>98</td><td>210</td><td>82</td></tr>
+                        <tr><td>Copa-3</td><td>626</td><td>886</td><td>150</td><td>ML-DSA-65</td><td>142</td><td>305</td><td>125</td></tr>
+                        <tr><td>Copa-5</td><td>868</td><td>1,352</td><td>231</td><td>ML-DSA-87</td><td>212</td><td>401</td><td>193</td></tr>
+                        <tr><th scope="rowgroup" rowspan="3"><a href="schemes.html#copa-plus">Copa+</a></th><td>Copa+-2</td><td>513</td><td>427</td><td>99</td><td>Falcon-512</td><td>7,550</td><td>634</td><td>80</td></tr>
+                        <tr><td>Copa+-3</td><td>709</td><td>637</td><td>122</td><td colspan="4">No Falcon parameter set at this level</td></tr>
+                        <tr><td>Copa+-5</td><td>930</td><td>816</td><td>181</td><td>Falcon-1024</td><td>30,325</td><td>1,253</td><td>129</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Authenticated key exchange</h3>
+            <div class="table-scroll" role="region" aria-label="AKE speed" tabindex="0">
+                <table class="benchmarks narrow">
+                    <thead>
+                        <tr><th scope="col">AKE (Level 1)</th><th scope="col">Reference (kCycles)</th><th scope="col">AVX2 (kCycles)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row"><a href="schemes.html#phantom">Phantom</a></th><td>2,083</td><td>604</td></tr>
+                        <tr><th scope="row">ML-KEM based AKE</th><td>461</td><td>248</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="note">AKE cycle counts cover both peers of one handshake.</p>
+        </section>
     </main>
 
-    <footer>
-        <p>&copy; 2026 LWQ Protocol Team. All rights reserved.</p>
-    </footer>
-
+    <footer>© 2026 MAMBA Team.</footer>
 </body>
 </html>
