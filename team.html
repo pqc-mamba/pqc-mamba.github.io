@@ -2,138 +2,50 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Team - LWQ Protocol</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <style>
-        /* 全局及重置 */
-        body, html { margin: 0; padding: 0; font-family: 'Inter', sans-serif; color: #334155; background-color: #f8fafc; line-height: 1.7; scroll-behavior: smooth; }
-        h1, h2, h3, h4 { color: #0f172a; margin-top: 0; }
-
-        /* 高级感页头 (Hero Section) - 带有背景图 */
-        header {
-            /* 1. 引入您的背景图 */
-            background-image: url('images/banner-bg.jpg'); /* 确保仓库根目录有 images 文件夹，且包含此文件 */
-            
-            /* 2. 【核心修改】去除黑边，使图片填满整个区域 */
-            background-size: cover; 
-            background-position: center; /* 图片居中对齐 */
-            background-repeat: no-repeat;
-            
-            /* 3. 【核心修改】启用 Flexbox，实现内容垂直水平完美居中 */
-            display: flex;
-            flex-direction: column; /* h1 在 p 上面 */
-            justify-content: center; /* 垂直居中 */
-            align-items: center; /* 水平居中 */
-            
-            padding: 0; /* 移除 padding，由 Flexbox 控制居中 */
-            min-height: 400px; /* 设置一个合适的固定高度，让图片充分展示 */
-            position: relative;
-            overflow: hidden;
-            
-            /* 根据要求，没有任何蒙版 */
-        }
-        
-        /* 确保文字在背景图之上 */
-        header h1, header p {
-            position: relative;
-            z-index: 2;
-        }
-        
-        header h1 {
-            color: #38bdf8; /* 亮青色大标题 */
-            font-size: 3.5rem;
-            font-weight: 800;
-            letter-spacing: 2px;
-            margin: 10px 0; /* 调整间距 */
-            text-transform: uppercase;
-        }
-        header p {
-            font-size: 1.2rem;
-            font-weight: 300;
-            color: #e2e8f0; /* 副标题保持灰白色清晰 */
-            max-width: 600px;
-            margin: 10px 0; /* 调整间距 */
-        }
-
-        /* 导航栏 */
-        nav {
-            background-color: #0f172a;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-        nav a {
-            color: #f8fafc;
-            text-decoration: none;
-            padding: 15px 20px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            transition: background-color 0.3s, color 0.3s;
-        }
-        /* 导航高亮效果 */
-        nav a:hover, nav a.active {
-            background-color: #38bdf8;
-            color: #0f172a;
-        }
-
-        /* 其他内容容器 */
-        main { max-width: 1000px; margin: 40px auto; padding: 0 20px; }
-        section { background: white; border-radius: 12px; padding: 40px; margin-bottom: 40px; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05); }
-        section h2 { font-size: 2rem; border-bottom: 3px solid #38bdf8; padding-bottom: 10px; margin-bottom: 25px; display: inline-block; }
-        footer { text-align: center; padding: 30px; background: #0f172a; color: #64748b; font-size: 0.9rem; }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Team - MAMBA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <header>
-        <h1>LWQ</h1>
-        <p>A Lattice-Based Key Encapsulation Mechanism</p>
+        <h1>MAMBA</h1>
+        <p class="subtitle">Modern Asymmetric Mechanisms via Bandwidth-efficient Lattice Quantization</p>
+        <p lang="zh-Hans">基于带宽高效格量化的现代非对称机制 · 后量子密码套件</p>
     </header>
 
-    <nav>
+    <nav aria-label="Main navigation">
         <a href="index.html">Home</a>
+        <a href="schemes.html">Schemes</a>
         <a href="performance.html">Performance</a>
         <a href="resources.html">Resources</a>
         <a href="software.html">Software</a>
-        <a href="implementations.html">List of Implementations</a>
-        <a href="team.html" class="active">Team</a>
+        <a href="team.html" aria-current="page">Team</a>
     </nav>
 
     <main>
-        <section id="team">
-            <h2>Team</h2>
-            <p>The LWQ protocol is designed, optimized, and maintained by researchers specializing in post-quantum cryptography, mathematics, and hardware/software co-design.</p>
-            
-            <div class="team-grid">
-                <div class="team-member">
-                    <h3>Lattice</h3>
+        <section aria-labelledby="team">
+            <h2 id="team">Team</h2>
+            <div class="grid">
+                <article class="card">
+                    <h3><span class="tbd">TBD</span> (name)</h3>
                     <p>JiNan University</p>
-                    <p style="margin-top: 10px; font-size: 0.85rem;"><a href="mailto:your_email@example.com" style="color: #0ea5e9; text-decoration: none;">Contact</a></p>
-                </div>
-                
-                <div class="team-member">
-                    <h3>[Colleague Name]</h3>
-                    <p>[Institution / University Name]</p>
-                    <p style="margin-top: 10px; font-size: 0.85rem;"><a href="#" style="color: #0ea5e9; text-decoration: none;">Contact</a></p>
-                </div>
-                
-                </div>
-
-            <div style="margin-top: 50px; padding-top: 20px; border-top: 1px solid #e2e8f0;">
-                <h3 style="font-size: 1.2rem;">Contact Information</h3>
-                <p>For general inquiries, collaborations, or bug reports regarding the protocol and its implementations, please contact the team at: <a href="mailto:admin@example.com" style="color: #0ea5e9; font-weight: 600;">admin@example.com</a></p>
+                    <p>Homepage <span class="tbd">TBD</span></p>
+                </article>
+                <article class="card">
+                    <h3><span class="tbd">TBD</span> (name)</h3>
+                    <p>Affiliation <span class="tbd">TBD</span></p>
+                    <p>Homepage <span class="tbd">TBD</span></p>
+                </article>
             </div>
+        </section>
+
+        <section aria-labelledby="contact">
+            <h2 id="contact">Contact</h2>
+            <p>Email <span class="tbd">TBD</span></p>
         </section>
     </main>
 
-    <footer>
-        <p>&copy; 2026 LWQ Protocol Team. All rights reserved.</p>
-    </footer>
+    <footer>© 2026 MAMBA Team.</footer>
 </body>
 </html>
