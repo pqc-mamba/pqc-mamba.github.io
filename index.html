@@ -1,79 +1,30 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Home - MAMBA</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&amp;display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-    <header class="hero">
-        <h1>MAMBA</h1>
-        <p class="subtitle">Modern Asymmetric Mechanisms via Bandwidth-efficient Lattice Quantization</p>
-        <p class="slogan">Compact post-quantum cryptography, by design.</p>
-        <div class="actions">
-            <a class="button" href="schemes.html">Explore Schemes</a>
-            <a class="button secondary" href="resources.html">Read the Papers</a>
-        </div>
-    </header>
-
-    <nav aria-label="Main navigation">
-        <a href="index.html" aria-current="page">Home</a>
-        <a href="schemes.html">Schemes</a>
-        <a href="performance.html">Performance</a>
-        <a href="resources.html">Resources</a>
-        <a href="implementations.html">Implementations</a>
-        <a href="team.html">Team</a>
-    </nav>
-
-    <main>
-        <section aria-labelledby="overview">
-            <h2 id="overview">Overview</h2>
-            <p>MAMBA is a post-quantum public-key cryptographic suite based on lattice quantization and the Learning With Quantization (LWQ) family of hard problems. It covers key encapsulation (KEM), digital signatures (Sign), and authenticated key exchange (AKE), with an emphasis on compact public keys, ciphertexts, and signatures.</p>
-            <div class="grid">
-                <article class="card">
-                    <h3>Compact</h3>
-                    <p>Bandwidth-efficient designs with compact keys, ciphertexts, and signatures.</p>
-                </article>
-                <article class="card">
-                    <h3>Lattice Quantization</h3>
-                    <p>Uses quantization in place of traditional noise addition.</p>
-                </article>
-                <article class="card">
-                    <h3>Complete Suite</h3>
-                    <p>KEM, signatures, and AKE across unstructured, module, and NTRU lattices.</p>
-                </article>
-            </div>
-        </section>
-
-        <section aria-labelledby="scheme-matrix">
-            <h2 id="scheme-matrix">Scheme Matrix</h2>
-            <div class="table-scroll" role="region" aria-labelledby="scheme-matrix" tabindex="0">
-                <table class="matrix" aria-labelledby="scheme-matrix">
-                    <thead>
-                        <tr><th scope="col">Primitive</th><th scope="col">Unstructured LWQ</th><th scope="col">Module-LWQ (MLWQ)</th><th scope="col">NTRU-LWQ (NTWQ)</th></tr>
-                    </thead>
-                    <tbody>
-                        <tr><th scope="row">KEM</th><td><a href="schemes.html#frost">Frost</a></td><td><a href="schemes.html#viper">Viper</a></td><td><a href="schemes.html#viper-plus">Viper+</a></td></tr>
-                        <tr><th scope="row">Signature</th><td>—</td><td><a href="schemes.html#copa">Copa</a></td><td><a href="schemes.html#copa-plus">Copa+</a></td></tr>
-                        <tr><th scope="row">AKE</th><td>—</td><td><a href="schemes.html#phantom">Phantom</a></td><td>—</td></tr>
-                    </tbody>
-                </table>
-            </div>
-        </section>
-
-        <section aria-labelledby="news">
-            <h2 id="news">News</h2>
-            <ul><li><time datetime="2026-12">2026-12</time> · Website launched.</li></ul>
-        </section>
-
-        <section aria-labelledby="acknowledgements">
-            <h2 id="acknowledgements">Acknowledgements</h2>
-            <p><span class="tbd">TBD</span></p>
-        </section>
-    </main>
-
-    <footer>© 2026 MAMBA Team.</footer>
-</body>
-</html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAMBA</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"></head><body>
+<nav aria-label="Main navigation"><div class="wrap"><a class="b" href="index.html">MAMBA</a><a href="index.html" aria-current="page">Home</a><a href="schemes.html">Schemes</a><a href="performance.html">Performance</a><a href="resources.html">Resources</a><a href="implementations.html">Implementations</a><a href="team.html">Team</a></div></nav>
+<header class="mast"><div class="wrap"><div>
+<h1>MAMBA</h1>
+<p class="full"><b>M</b>odern <b>A</b>symmetric <b>M</b>echanisms via <b>B</b>andwidth-efficient L<b>a</b>ttice Quantization</p>
+<p class="d">A suite of post-quantum public-key schemes built on the Learning With Quantization (LWQ) family of problems. It covers key encapsulation, digital signatures and authenticated key exchange, over unstructured, module and NTRU lattices.</p>
+<div class="links"><a href="resources.html#papers">Papers</a><a href="resources.html#specs">Specifications</a><a href="implementations.html">Source code</a><a href="resources.html#cite">Cite</a></div></div>
+<figure><svg viewBox="0 0 360 240" role="img" aria-label="Points of the plane rounded to the nearest point of a hexagonal lattice"><polygon points="4.0,-27.9 -34.0,-5.9 -72.0,-27.9 -72.0,-71.8 -34.0,-93.7 4.0,-71.8" class="cell"/><polygon points="80.0,-27.9 42.0,-5.9 4.0,-27.9 4.0,-71.8 42.0,-93.7 80.0,-71.8" class="cell"/><polygon points="156.0,-27.9 118.0,-5.9 80.0,-27.9 80.0,-71.8 118.0,-93.7 156.0,-71.8" class="cell"/><polygon points="232.0,-27.9 194.0,-5.9 156.0,-27.9 156.0,-71.8 194.0,-93.7 232.0,-71.8" class="cell"/><polygon points="308.0,-27.9 270.0,-5.9 232.0,-27.9 232.0,-71.8 270.0,-93.7 308.0,-71.8" class="cell"/><polygon points="384.0,-27.9 346.0,-5.9 308.0,-27.9 308.0,-71.8 346.0,-93.7 384.0,-71.8" class="cell"/><polygon points="460.0,-27.9 422.0,-5.9 384.0,-27.9 384.0,-71.8 422.0,-93.7 460.0,-71.8" class="cell"/><polygon points="536.0,-27.9 498.0,-5.9 460.0,-27.9 460.0,-71.8 498.0,-93.7 536.0,-71.8" class="cell"/><polygon points="-34.0,37.9 -72.0,59.9 -110.0,37.9 -110.0,-5.9 -72.0,-27.9 -34.0,-5.9" class="cell"/><polygon points="42.0,37.9 4.0,59.9 -34.0,37.9 -34.0,-5.9 4.0,-27.9 42.0,-5.9" class="cell"/><polygon points="118.0,37.9 80.0,59.9 42.0,37.9 42.0,-5.9 80.0,-27.9 118.0,-5.9" class="cell"/><polygon points="194.0,37.9 156.0,59.9 118.0,37.9 118.0,-5.9 156.0,-27.9 194.0,-5.9" class="cell"/><polygon points="270.0,37.9 232.0,59.9 194.0,37.9 194.0,-5.9 232.0,-27.9 270.0,-5.9" class="cell"/><polygon points="346.0,37.9 308.0,59.9 270.0,37.9 270.0,-5.9 308.0,-27.9 346.0,-5.9" class="cell"/><polygon points="422.0,37.9 384.0,59.9 346.0,37.9 346.0,-5.9 384.0,-27.9 422.0,-5.9" class="cell"/><polygon points="498.0,37.9 460.0,59.9 422.0,37.9 422.0,-5.9 460.0,-27.9 498.0,-5.9" class="cell"/><polygon points="4.0,103.8 -34.0,125.7 -72.0,103.8 -72.0,59.9 -34.0,37.9 4.0,59.9" class="cell"/><polygon points="80.0,103.8 42.0,125.7 4.0,103.8 4.0,59.9 42.0,37.9 80.0,59.9" class="cell"/><polygon points="156.0,103.8 118.0,125.7 80.0,103.8 80.0,59.9 118.0,37.9 156.0,59.9" class="cell"/><polygon points="232.0,103.8 194.0,125.7 156.0,103.8 156.0,59.9 194.0,37.9 232.0,59.9" class="cell"/><polygon points="308.0,103.8 270.0,125.7 232.0,103.8 232.0,59.9 270.0,37.9 308.0,59.9" class="cell"/><polygon points="384.0,103.8 346.0,125.7 308.0,103.8 308.0,59.9 346.0,37.9 384.0,59.9" class="cell"/><polygon points="460.0,103.8 422.0,125.7 384.0,103.8 384.0,59.9 422.0,37.9 460.0,59.9" class="cell"/><polygon points="536.0,103.8 498.0,125.7 460.0,103.8 460.0,59.9 498.0,37.9 536.0,59.9" class="cell"/><polygon points="-34.0,169.6 -72.0,191.5 -110.0,169.6 -110.0,125.7 -72.0,103.8 -34.0,125.7" class="cell"/><polygon points="42.0,169.6 4.0,191.5 -34.0,169.6 -34.0,125.7 4.0,103.8 42.0,125.7" class="cell"/><polygon points="118.0,169.6 80.0,191.5 42.0,169.6 42.0,125.7 80.0,103.8 118.0,125.7" class="cell"/><polygon points="194.0,169.6 156.0,191.5 118.0,169.6 118.0,125.7 156.0,103.8 194.0,125.7" class="cell"/><polygon points="270.0,169.6 232.0,191.5 194.0,169.6 194.0,125.7 232.0,103.8 270.0,125.7" class="cell"/><polygon points="346.0,169.6 308.0,191.5 270.0,169.6 270.0,125.7 308.0,103.8 346.0,125.7" class="cell"/><polygon points="422.0,169.6 384.0,191.5 346.0,169.6 346.0,125.7 384.0,103.8 422.0,125.7" class="cell"/><polygon points="498.0,169.6 460.0,191.5 422.0,169.6 422.0,125.7 460.0,103.8 498.0,125.7" class="cell"/><polygon points="4.0,235.4 -34.0,257.3 -72.0,235.4 -72.0,191.5 -34.0,169.6 4.0,191.5" class="cell"/><polygon points="80.0,235.4 42.0,257.3 4.0,235.4 4.0,191.5 42.0,169.6 80.0,191.5" class="cell"/><polygon points="156.0,235.4 118.0,257.3 80.0,235.4 80.0,191.5 118.0,169.6 156.0,191.5" class="cell"/><polygon points="232.0,235.4 194.0,257.3 156.0,235.4 156.0,191.5 194.0,169.6 232.0,191.5" class="cell"/><polygon points="308.0,235.4 270.0,257.3 232.0,235.4 232.0,191.5 270.0,169.6 308.0,191.5" class="cell"/><polygon points="384.0,235.4 346.0,257.3 308.0,235.4 308.0,191.5 346.0,169.6 384.0,191.5" class="cell"/><polygon points="460.0,235.4 422.0,257.3 384.0,235.4 384.0,191.5 422.0,169.6 460.0,191.5" class="cell"/><polygon points="536.0,235.4 498.0,257.3 460.0,235.4 460.0,191.5 498.0,169.6 536.0,191.5" class="cell"/><polygon points="-34.0,301.2 -72.0,323.2 -110.0,301.2 -110.0,257.3 -72.0,235.4 -34.0,257.3" class="cell"/><polygon points="42.0,301.2 4.0,323.2 -34.0,301.2 -34.0,257.3 4.0,235.4 42.0,257.3" class="cell"/><polygon points="118.0,301.2 80.0,323.2 42.0,301.2 42.0,257.3 80.0,235.4 118.0,257.3" class="cell"/><polygon points="194.0,301.2 156.0,323.2 118.0,301.2 118.0,257.3 156.0,235.4 194.0,257.3" class="cell"/><polygon points="270.0,301.2 232.0,323.2 194.0,301.2 194.0,257.3 232.0,235.4 270.0,257.3" class="cell"/><polygon points="346.0,301.2 308.0,323.2 270.0,301.2 270.0,257.3 308.0,235.4 346.0,257.3" class="cell"/><polygon points="422.0,301.2 384.0,323.2 346.0,301.2 346.0,257.3 384.0,235.4 422.0,257.3" class="cell"/><polygon points="498.0,301.2 460.0,323.2 422.0,301.2 422.0,257.3 460.0,235.4 498.0,257.3" class="cell"/><polygon points="194.0,169.6 156.0,191.5 118.0,169.6 118.0,125.7 156.0,103.8 194.0,125.7" class="cell hi"/><circle cx="-34.0" cy="-49.8" r="3.4" class="lat"/><circle cx="42.0" cy="-49.8" r="3.4" class="lat"/><circle cx="118.0" cy="-49.8" r="3.4" class="lat"/><circle cx="194.0" cy="-49.8" r="3.4" class="lat"/><circle cx="270.0" cy="-49.8" r="3.4" class="lat"/><circle cx="346.0" cy="-49.8" r="3.4" class="lat"/><circle cx="422.0" cy="-49.8" r="3.4" class="lat"/><circle cx="498.0" cy="-49.8" r="3.4" class="lat"/><circle cx="-72.0" cy="16.0" r="3.4" class="lat"/><circle cx="4.0" cy="16.0" r="3.4" class="lat"/><circle cx="80.0" cy="16.0" r="3.4" class="lat"/><circle cx="156.0" cy="16.0" r="3.4" class="lat"/><circle cx="232.0" cy="16.0" r="3.4" class="lat"/><circle cx="308.0" cy="16.0" r="3.4" class="lat"/><circle cx="384.0" cy="16.0" r="3.4" class="lat"/><circle cx="460.0" cy="16.0" r="3.4" class="lat"/><circle cx="-34.0" cy="81.8" r="3.4" class="lat"/><circle cx="42.0" cy="81.8" r="3.4" class="lat"/><circle cx="118.0" cy="81.8" r="3.4" class="lat"/><circle cx="194.0" cy="81.8" r="3.4" class="lat"/><circle cx="270.0" cy="81.8" r="3.4" class="lat"/><circle cx="346.0" cy="81.8" r="3.4" class="lat"/><circle cx="422.0" cy="81.8" r="3.4" class="lat"/><circle cx="498.0" cy="81.8" r="3.4" class="lat"/><circle cx="-72.0" cy="147.6" r="3.4" class="lat"/><circle cx="4.0" cy="147.6" r="3.4" class="lat"/><circle cx="80.0" cy="147.6" r="3.4" class="lat"/><circle cx="156.0" cy="147.6" r="3.4" class="lat"/><circle cx="232.0" cy="147.6" r="3.4" class="lat"/><circle cx="308.0" cy="147.6" r="3.4" class="lat"/><circle cx="384.0" cy="147.6" r="3.4" class="lat"/><circle cx="460.0" cy="147.6" r="3.4" class="lat"/><circle cx="-34.0" cy="213.5" r="3.4" class="lat"/><circle cx="42.0" cy="213.5" r="3.4" class="lat"/><circle cx="118.0" cy="213.5" r="3.4" class="lat"/><circle cx="194.0" cy="213.5" r="3.4" class="lat"/><circle cx="270.0" cy="213.5" r="3.4" class="lat"/><circle cx="346.0" cy="213.5" r="3.4" class="lat"/><circle cx="422.0" cy="213.5" r="3.4" class="lat"/><circle cx="498.0" cy="213.5" r="3.4" class="lat"/><circle cx="-72.0" cy="279.3" r="3.4" class="lat"/><circle cx="4.0" cy="279.3" r="3.4" class="lat"/><circle cx="80.0" cy="279.3" r="3.4" class="lat"/><circle cx="156.0" cy="279.3" r="3.4" class="lat"/><circle cx="232.0" cy="279.3" r="3.4" class="lat"/><circle cx="308.0" cy="279.3" r="3.4" class="lat"/><circle cx="384.0" cy="279.3" r="3.4" class="lat"/><circle cx="460.0" cy="279.3" r="3.4" class="lat"/><line x1="315.7" y1="113.1" x2="308.0" y2="147.6" class="snap"/><circle cx="315.7" cy="113.1" r="4.4" class="smp"/><line x1="79.1" y1="122.4" x2="80.0" y2="147.6" class="snap"/><circle cx="79.1" cy="122.4" r="4.4" class="smp"/><line x1="221.6" y1="178.6" x2="232.0" y2="147.6" class="snap"/><circle cx="221.6" cy="178.6" r="4.4" class="smp"/><line x1="49.0" y1="181.9" x2="42.0" y2="213.5" class="snap"/><circle cx="49.0" cy="181.9" r="4.4" class="smp"/><line x1="80.9" y1="68.4" x2="118.0" y2="81.8" class="snap"/><circle cx="80.9" cy="68.4" r="4.4" class="smp"/><line x1="29.6" y1="112.8" x2="42.0" y2="81.8" class="snap"/><circle cx="29.6" cy="112.8" r="4.4" class="smp"/><line x1="178.0" y1="130.6" x2="156.0" y2="147.6" class="snap b"/><circle cx="178.0" cy="130.6" r="5.4" class="smp"/><circle cx="156.0" cy="147.6" r="5.4" class="lat b"/></svg><figcaption class="ftitle">Lattice Quantization</figcaption></figure>
+</div></header>
+<div class="wrap body"><article>
+<section id="overview"><h2><span>1</span>Overview</h2>
+<p>Lattice schemes usually hide the secret with added noise and then compress the output to save bandwidth. LWQ does both in one step: a dithered quantization onto a lattice. The quantization error then acts as the noise, and it comes with a tight reduction from LWE [<a href="resources.html#papers">1</a>]. By choosing dense lattices for quantization and coding, MAMBA obtains smaller keys, ciphertexts and signatures than the established schemes.</p></section>
+<section id="schemes"><h2><span>2</span>The schemes</h2>
+<div class="scroll"><table class=""><caption><b>Table 1.</b> Members of the MAMBA suite, by primitive and underlying problem.</caption><thead><tr><th>Primitive</th><th>LWQ</th><th>Module-LWQ</th><th>NTRU-LWQ</th></tr></thead><tbody><tr><th>KEM</th><td><a href="schemes.html#frost">Frost</a><small>Unstructured lattices</small></td><td><a href="schemes.html#viper">Viper</a><small>Module lattices</small></td><td><a href="schemes.html#zyre">Zyre</a><small>NTRU lattices</small></td></tr><tr><th>Signature</th><td>–</td><td><a href="schemes.html#copa">Copa</a><small>Module lattices</small></td><td><a href="schemes.html#hydra">Hydra</a><small>NTRU lattices</small></td></tr><tr><th>AKE</th><td>–</td><td><a href="schemes.html#phantom">Phantom</a><small>Single-packet WireGuard</small></td><td>–</td></tr></tbody></table></div></section>
+<section id="cost"><h2><span>3</span>Communication cost</h2>
+<p>Each scheme is compared with an established scheme of the same primitive and paradigm, at the lowest security level offered. Counted are the public key and ciphertext for a KEM, the public key and signature for a signature, and all handshake messages for the AKE.</p>
+<figure><div class="row" tabindex="0" data-tip="Frost-128: 11,648 B · FrodoKEM-640: 19,368 B"><span class="nm">Frost-128</span><span class="track"><span class="bar" style="width:60.1%"></span></span><span class="val">11,648 <i>/ 19,368 B</i></span><span class="sv">−40%</span><span class="bl">vs FrodoKEM-640</span></div><div class="row" tabindex="0" data-tip="Viper-128: 1,120 B · ML-KEM-512: 1,568 B"><span class="nm">Viper-128</span><span class="track"><span class="bar" style="width:71.4%"></span></span><span class="val">1,120 <i>/ 1,568 B</i></span><span class="sv">−29%</span><span class="bl">vs ML-KEM-512</span></div><div class="row" tabindex="0" data-tip="Zyre-128: 977 B · ML-KEM-512: 1,568 B"><span class="nm">Zyre-128</span><span class="track"><span class="bar" style="width:62.3%"></span></span><span class="val">977 <i>/ 1,568 B</i></span><span class="sv">−38%</span><span class="bl">vs ML-KEM-512</span></div><div class="row" tabindex="0" data-tip="Copa-2: 1,472 B · ML-DSA-44: 3,732 B"><span class="nm">Copa-2</span><span class="track"><span class="bar" style="width:39.4%"></span></span><span class="val">1,472 <i>/ 3,732 B</i></span><span class="sv">−61%</span><span class="bl">vs ML-DSA-44</span></div><div class="row" tabindex="0" data-tip="Hydra-2: 1,346 B · ML-DSA-44: 3,732 B"><span class="nm">Hydra-2</span><span class="track"><span class="bar" style="width:36.1%"></span></span><span class="val">1,346 <i>/ 3,732 B</i></span><span class="sv">−64%</span><span class="bl">vs ML-DSA-44</span></div><div class="row" tabindex="0" data-tip="Phantom: 1,920 B · ML-KEM based AKE: 3,168 B"><span class="nm">Phantom</span><span class="track"><span class="bar" style="width:60.6%"></span></span><span class="val">1,920 <i>/ 3,168 B</i></span><span class="sv">−39%</span><span class="bl">vs ML-KEM based AKE</span></div><figcaption><b>Figure 1.</b> Bytes sent, as a share of the baseline.</figcaption></figure>
+<p style="margin-top:14px"><a href="performance.html">All security levels and cycle counts</a></p></section>
+</article><aside>
+<section><h3>News</h3><ul><li><time>2026-12</time><br>Website launched.</li></ul></section>
+<section><h3>Papers</h3><ul><li>[1] <a href="https://eprint.iacr.org/2024/714">Learning With Quantization</a>, ePrint 2024/714</li><li>[2] <a href="https://eprint.iacr.org/2026/2136">MAMBA-Frost</a>, ePrint 2026/2136</li><li><a href="resources.html">Viper, Zyre, Copa, Hydra, Phantom</a> <span class="tbd">TBD</span></li></ul></section>
+<section><h3>Source code</h3><ul><li>One repository per scheme: reference C, AVX2 and hardware <span class="tbd">TBD</span></li></ul></section>
+<section><h3>Cite</h3><ul><li><a href="resources.html#cite">BibTeX</a> <span class="tbd">TBD</span></li></ul></section>
+<section><h3>Team and contact</h3><ul><li><a href="team.html">Members and contact</a> <span class="tbd">TBD</span></li></ul></section>
+</aside></div>
+<footer><div class="wrap">© 2026 MAMBA Team</div></footer></body></html>
